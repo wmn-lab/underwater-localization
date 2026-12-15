@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex,nofollow">
+<title>Supplementary videos · Underwater localization</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#112b42;--sea:#006f73;--muted:#496579;--line:#d8e4eb;--pale:#e6f5f3}
+body{margin:0;background:#f6f9fb;color:var(--navy);font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{width:min(1296px,94%);margin:auto}
+header{border-top:4px solid var(--sea);background:white;border-bottom:1px solid var(--line)}
+header>div,nav,.row{display:flex;align-items:center;gap:12px}
+header>div{min-height:64px;justify-content:space-between}
+a,button{color:var(--sea);font-weight:600;text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--line);background:white;border-radius:8px}
+button:hover{border-color:var(--sea)}
+button:focus-visible,a:focus-visible{outline:3px solid #008e94;outline-offset:3px}
+#language{padding:5px 13px}
+#back{display:inline-flex;align-items:center;gap:8px}
+nav{gap:22px}
+main{padding:26px 0}
+.kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--sea);font-weight:700}
+h1,h2,p{margin:0}
+h1{font:700 clamp(25px,2.6vw,36px)/1.25 "Times New Roman","Microsoft YaHei",serif;margin:6px 0 20px}
+h2{font-size:16px;line-height:1.3}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(277px,25%);gap:24px;align-items:start}
+video{width:100%;aspect-ratio:16/9;display:block;border-radius:9px;background:white;box-shadow:0 2px 10px #10334a12;border:1px solid var(--line)}
+.playlist{display:grid;gap:10px;margin-top:12px}
+.clip{display:grid;grid-template-columns:40% 1fr;align-items:center;gap:12px;padding:10px;color:var(--navy);text-align:left;line-height:1.32;border-radius:10px}
+.clip[aria-current=true]{border-color:var(--sea);background:var(--pale);box-shadow:inset 3px 0 var(--sea)}
+.clip img{width:100%;border-radius:3px;box-shadow:0 1px 4px #14354a1c}
+.clip span,small{display:block}
+.clip b{display:block;font-size:14px;margin:4px 0}
+small{font-size:12px;font-weight:600;color:var(--muted)}
+.clip[aria-current=true] small{color:var(--sea)}
+.about{padding:18px 0 6px;color:var(--muted);font-size:15px}
+.source{font-size:13px;color:var(--muted);margin-top:12px}
+#chapterTitle{margin:20px 0 10px;padding-top:17px;border-top:1px solid var(--line)}
+#chapters{display:flex;gap:8px;flex-wrap:wrap}
+#chapters button{padding:6px 11px;font-size:14px;font-weight:500;color:var(--navy)}
+#chapters button span{color:var(--sea);font:600 12px "Segoe UI",sans-serif;margin-right:7px}
+#chapters button[aria-current=true]{background:var(--sea);color:white;border-color:var(--sea)}
+#chapters button[aria-current=true] span{color:white}
+#note{font-size:14px;margin:13px 0;color:var(--muted)}
+#problem{padding-top:12px}
+@media(max-width:960px){.layout{grid-template-columns:1fr;gap:10px}.playlist{grid-template-columns:repeat(3,1fr)}.clip{grid-template-columns:1fr;align-content:start;gap:8px}.clip img{width:100%}main{max-width:830px}#chapterTitle{margin-top:12px}aside{border-top:1px solid var(--line);margin-top:7px;padding-top:18px}}
+@media(max-width:620px){.playlist{grid-template-columns:1fr}.clip{grid-template-columns:31% minmax(0,1fr)}header>div,nav{gap:10px;font-size:13px}header>div{min-height:56px}#language{padding:5px 8px}main{padding-top:17px}.about{padding-top:13px}h1{margin-bottom:13px}#chapters button{font-size:13px}.kicker{letter-spacing:.07em}#back{gap:4px}}
+</style>
+</head>
+<body>
+<header><div><a id="back" href="../">← <span id="backText">Interactive trajectories</span></a><nav><a href="https://github.com/wmn-lab/underwater-localization">GitHub</a><button id="language" type="button">中文</button></nav></div></header>
+<main>
+<div class="kicker" id="series">Supplementary videos</div>
+<h1 id="title" aria-live="polite">Underwater visual matching and localization</h1>
+<div class="layout">
+<section>
+<video id="player" controls preload="metadata" playsinline muted controlslist="nodownload" aria-describedby="description note"></video>
+<p id="problem" hidden><a id="direct" href="Video_S1_web.mp4">Open MP4</a></p>
+<div class="about"><p id="description"></p><p class="source" id="source"></p></div>
+<h2 id="chapterTitle">Chapters</h2><div id="chapters"></div>
+<p id="note"></p>
+</section>
+<aside><h2 id="listTitle">All videos</h2><div class="playlist" id="list"></div></aside>
+</div>
+<noscript><a href="Video_S1_web.mp4">S1 · EASI</a> · <a href="Video_S2_web.mp4">S2 · AFRL</a> · <a href="Video_S3_web.mp4">S3 · FLSea</a></noscript>
+</main>
+<script>
+const clips=[
+ {id:"S1",dataset:"EASI",duration:"0:42",source:"EASI · Yang et al., ICRA 2023",
+ title:["Localization in a turbid tank","重度浑浊水槽中的单目定位"],
+ short:["Heavy turbidity","重度浑浊水槽"],
+ desc:["Compare the camera view, aligned 3D trajectories and position errors on heavy08 and heavy10. The replay shows final-map poses at 4× speed with Vicon as the reference.",
+ "对比 heavy08 和 heavy10 的相机画面、三维轨迹及逐帧位置误差。视频以 4 倍速回放最终地图中的位姿，参考轨迹来自 Vicon。"],
+ note:["Each strip shows one method. Gray indicates frames with no pose in the final map. Coverage and ATE refer to the entire sequence.",
+ "每行色带对应一种方法。灰色表示最终地图中缺少位姿的帧，覆盖率和 ATE 按整条序列统计。"],
+ chapters:[[0,"heavy08"],[18.48,"heavy10"]]},
+ {id:"S2",dataset:"AFRL",duration:"1:24",source:"AFRL · Joshi et al., IROS 2019",
+ title:["Open-water localization in low light and spotlight glare","暗光与聚光灯下的开放水域单目定位"],
+ short:["Open water","开放水域"],
+ desc:["Follow the Cem-2, Cem-4, Bus-2 and Bus-3 segments at 5× speed. The replay uses the runs reported in Table 8 and the COLMAP reference.",
+ "以 5 倍速回放 Cem-2、Cem-4、Bus-2 和 Bus-3，参考轨迹来自 COLMAP。各方法与表 8 使用相同试次。"],
+ note:["Bus-2 shows the first 49.90 seconds of the 242.74-second segment. Coverage and ATE use the full segment. Gray marks frames without a final-map pose.",
+ "Bus-2 展示全段 242.74 秒中的前 49.90 秒。覆盖率和 ATE 按完整航段计算。灰色表示最终地图中缺少位姿的帧。"],
+ chapters:[[0,"Cem-2"],[27.44,"Cem-4"],[48.6,"Bus-2"],[60.44,"Bus-3"]]},
+ {id:"S3",dataset:"FLSea",duration:"0:58",source:"FLSea · Pier Path · Randall et al., Journal of Field Robotics, 2026",
+ title:["Feature matching under turbidity, blur and rotation","浑浊、模糊与旋转条件下的特征匹配"],
+ short:["Feature matching","特征匹配"],
+ desc:["Six descriptors share the same keypoint locations for each image pair. Green lines show correct matches, red lines indicate incorrect matches, and hatching marks regions outside the field of view.",
+ "六种描述子在每对图像上使用相同的关键点坐标。绿线表示正确匹配，红线表示错误匹配，斜线标出视野外区域。"],
+ note:["The 338 pairs in this demonstration come from one Pier Path frame. The main FLSea benchmark uses a separate set of 1,026 pairs.",
+ "本演示从 Pier Path 的一帧图像构造了 338 对图像。论文中的 FLSea 主实验使用另一个包含 1,026 对图像的测试集。"],
+ chapters:[[0,"Turbidity","浑浊"],[9,"Gaussian blur","高斯模糊"],[18,"Rotation","旋转"],[34.88,"Mixed degradation + rotation","混合退化与旋转"],[51.76,"F1 summary","F1 汇总"]]}
+];
+const el=id=>document.getElementById(id), video=el('player'), params=new URLSearchParams(location.search);
+let zh=params.has('lang')?params.get('lang')==='zh':navigator.language.startsWith('zh');
+let current=clips.find(c=>c.id===params.get('v'))||clips[0];
+const t=(en,cn)=>zh?cn:en;
+const asset=(clip,path)=>path+(clip.id==='S2'?'?rev=2':'');
+const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')+(s%1?(s%1).toFixed(2).slice(1):'');
+function reflect(){
+ const u=new URL(location.href);
+ u.searchParams.set('v',current.id);u.searchParams.set('lang',zh?'zh':'en');
+ history.replaceState(null,'',u);
+}
+function mark(){
+ const active=current.chapters.filter(c=>c[0]<=video.currentTime+0.001).length-1;
+ Array.from(el('chapters').children).forEach((b,j)=>b.setAttribute('aria-current',String(j===active)));
+}
+function play(){video.play().catch(()=>{});}
+function render(){
+ const c=current;
+ document.documentElement.lang=zh?'zh-CN':'en';
+ el('language').textContent=t('中文','English');
+ el('backText').textContent=t('Interactive trajectories','交互轨迹');
+ el('back').href='../?lang='+(zh?'zh':'en');
+ el('series').textContent=t('Supplementary video','补充视频')+' '+c.id+'  /  '+c.dataset;
+ document.title=c.id+' · '+t(...c.title)+' · '+c.dataset;
+ el('title').textContent=t(...c.title);
+ video.setAttribute('aria-label',c.id+' · '+t(...c.title));
+ el('description').textContent=t(...c.desc);
+ el('source').textContent=c.source;
+ el('note').textContent=t(...c.note);
+ el('chapterTitle').textContent=t('Chapters','章节');
+ el('listTitle').textContent=t('All videos','全部视频');
+ el('direct').textContent=t('Open the MP4 in your browser','在浏览器中打开 MP4');
+ el('direct').href=asset(c,'Video_'+c.id+'_web.mp4');
+ el('chapters').replaceChildren();
+ c.chapters.forEach(([time,en,cn])=>{
+  const b=document.createElement('button'),stamp=document.createElement('span');
+  stamp.textContent=clock(time);b.append(stamp,cn?t(en,cn):en);
+  b.onclick=()=>{video.currentTime=time;mark();play()};el('chapters').append(b);
+ });
+ el('list').replaceChildren();
+ clips.forEach(item=>{
+  const b=document.createElement('button'),img=document.createElement('img'),body=document.createElement('span'),meta=document.createElement('small'),name=document.createElement('b'),dur=document.createElement('small');
+  b.className='clip';b.setAttribute('aria-current',String(c===item));
+  img.src=asset(item,item.id+'.jpg');img.alt='';
+  meta.textContent=item.id+' · '+item.dataset;
+  name.textContent=t(...item.short);dur.textContent='▶  '+item.duration;
+  body.append(meta,name,dur);b.append(img,body);el('list').append(b);
+  b.onclick=()=>{if(current!==item){current=item;loadClip();reflect()}play();if(innerWidth<=960)el('title').scrollIntoView({block:'start'})};
+ });
+ mark();
+}
+function loadClip(){
+ el('problem').hidden=true;
+ video.poster=asset(current,current.id+'.jpg');video.src=asset(current,'Video_'+current.id+'_web.mp4');render();
+}
+video.addEventListener('timeupdate',mark);
+video.addEventListener('error',()=>el('problem').hidden=false);
+el('language').onclick=()=>{zh=!zh;render();reflect()};
+loadClip();
+if(params.get('play')==='1')play();
+</script>
+</body>
+</html>
