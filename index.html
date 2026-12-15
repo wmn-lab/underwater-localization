@@ -358,6 +358,57 @@ iframe{width:100%;height:calc(92vh - 70px);border:0;display:block}
  .af-overview #bands{padding:0 6px}
  .af-summary .linehead,.af-summary #legend button{grid-template-columns:minmax(100px,1fr) 27% 24%}
 }
+#videoNav{gap:4px}
+#videoNav .ic{width:15px;height:15px}
+.films{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.45vw,23px)}
+.film{display:block;overflow:hidden;background:white;border:1px solid var(--rule);border-radius:12px;box-shadow:0 3px 10px #11384805}
+.film img{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.film-caption{display:flex;align-items:flex-start;gap:13px;border-top:1px solid var(--rule);padding:17px}
+.film-copy{flex:1;min-width:0}
+.film-copy strong{font-weight:620;font-size:16px;display:block;line-height:1.4}
+.film-meta{font-weight:650;font-size:13px;letter-spacing:.04em;color:var(--sea);display:flex;align-items:center;justify-content:space-between;margin:0 0 5px}
+.film-meta span{color:var(--muted);font-weight:500;letter-spacing:normal}
+.film-play{border-radius:50%;background:var(--sea);color:#fff;flex:none;width:35px;height:35px;display:grid;place-items:center;margin-top:2px}
+.film:hover,.film:focus-visible{border-color:#88bbbb;background:#f5fbfb}
+.film:hover .film-play,.film:focus-visible .film-play{background:#045660}
+.film-link,#filmLanguage{color:var(--sea);font-size:14px;font-weight:600;gap:6px}
+.film-link:hover,#filmLanguage:hover{text-decoration:underline}
+body:has(#modal.movie[open]){overflow:hidden}
+#modal.movie{width:min(96vw,1296px);max-height:95vh;max-height:95dvh}
+#modal.movie .dialoghead{flex-wrap:nowrap;padding-block:10px}
+#modal.movie #modalTitle{margin-right:auto;font-size:17px;white-space:nowrap}
+#modal.movie #contents{padding:0}
+#modal.movie iframe{height:calc(93vh - 55px);height:calc(93dvh - 55px);max-height:990px}
+#filmLanguage{padding:6px 10px}
+@media(max-width:990px){
+ .film-caption{padding:12px;gap:9px}.film-play{width:30px;height:30px}
+ .film-copy strong{font-size:15px}.bar nav{gap:13px}.bar{gap:14px}
+}
+@media(max-width:835px){
+ .bar nav{font-size:13px}.bar .github span{display:none}
+}
+@media(max-width:760px){
+ .bar nav{display:flex}.bar nav a:not(#videoNav){display:none}
+ #videoNav{color:var(--sea);font-weight:600}.films{gap:10px}
+ .film-caption{padding:10px;gap:7px}.film-copy strong{font-size:14px}
+ .film-play{width:26px;height:26px}.film-play .ic{width:16px;height:16px}
+ .film-meta{font-size:12px}.film-link{font-size:13px}
+ #modal.movie .dialoghead{padding:7px 10px;gap:5px}
+ #modal.movie #modalTitle{font-size:15px}
+}
+@media(max-width:690px){
+ .films{grid-template-columns:1fr}
+ .film{display:grid;grid-template-columns:36% 1fr;align-items:center;gap:0;padding:10px}
+ .film img{border-radius:4px;box-shadow:0 1px 4px #14354a1f}
+ .film-caption{border:0;padding:0 0 0 11px;position:relative;align-items:center}
+ .film-meta{margin-bottom:3px}
+ .film-play{position:absolute;left:-28.125%;top:50%;transform:translate(-50%,-50%);margin:0;background:#006f73ee;box-shadow:0 0 0 2px #fff}
+}
+@media(max-width:375px){
+ .bar .langs .ic{display:none}.bar .brand{font-size:18px;gap:3px}
+ .bar .brand svg{width:27px}.bar{gap:8px}.bar .langs{font-size:13px}
+ .film{padding:8px}.film-caption{padding-left:9px}
+}
 </style>
 </head>
 <body id="home">
@@ -388,6 +439,7 @@ iframe{width:100%;height:calc(92vh - 70px);border:0;display:block}
   <nav>
     <a href="#viewer" data-en="Trajectories">轨迹对比</a>
     <a href="#results" data-en="Results">实验结果</a>
+    <a href="#videos" id="videoNav"><svg aria-hidden="true" class="ic"><use href="#play"/></svg><span data-en="Videos">视频</span></a>
     <a href="#about" data-en="Method &amp; metrics">方法与指标</a>
   </nav>
   <div class="langs">
@@ -478,6 +530,38 @@ iframe{width:100%;height:calc(92vh - 70px);border:0;display:block}
      <b data-en="Coverage (%) · ATE (m)">覆盖率 (%) · ATE (m)</b>
      <span data-en="Select a strip to inspect a frame. Bold marks the lowest ATE among the six methods with at least 90% coverage.">点击色带查看对应帧。粗体表示六种方法中覆盖率不低于 90% 的最低 ATE。</span>
     </div>
+   </div>
+ </section>
+ <section id="videos" aria-labelledby="videosTitle">
+   <div class="sectionhead">
+    <h2 id="videosTitle" data-en="Supplementary videos">补充视频</h2>
+    <a class="end film-link" id="videoLink" href="videos/index.html" target="_blank" rel="noopener"><span data-en="Open player">独立播放器</span><span aria-hidden="true">↗</span></a>
+   </div>
+   <div class="films">
+    <a class="film" data-clip="S1" href="videos/index.html?v=S1&amp;play=1" aria-haspopup="dialog">
+      <img src="videos/S1.jpg" width="1280" height="720" loading="lazy" alt="">
+      <span class="film-caption">
+       <span class="film-play" aria-hidden="true"><svg class="ic"><use href="#play"/></svg></span>
+       <span class="film-copy"><span class="film-meta">S1 · EASI<span>0:42</span></span>
+       <strong data-en="Localization in a turbid tank">重度浑浊水槽中的单目定位</strong></span>
+      </span>
+    </a>
+    <a class="film" data-clip="S2" href="videos/index.html?v=S2&amp;play=1" aria-haspopup="dialog">
+      <img src="videos/S2.jpg?rev=2" width="1280" height="720" loading="lazy" alt="">
+      <span class="film-caption">
+       <span class="film-play" aria-hidden="true"><svg class="ic"><use href="#play"/></svg></span>
+       <span class="film-copy"><span class="film-meta">S2 · AFRL<span>1:24</span></span>
+       <strong data-en="Open-water localization in low light and spotlight glare">暗光与聚光灯下的开放水域单目定位</strong></span>
+      </span>
+    </a>
+    <a class="film" data-clip="S3" href="videos/index.html?v=S3&amp;play=1" aria-haspopup="dialog">
+      <img src="videos/S3.jpg?rev=3" width="1280" height="720" loading="lazy" alt="">
+      <span class="film-caption">
+       <span class="film-play" aria-hidden="true"><svg class="ic"><use href="#play"/></svg></span>
+       <span class="film-copy"><span class="film-meta">S3 · FLSea<span>0:58</span></span>
+       <strong data-en="Feature matching under turbidity, blur and rotation">浑浊、模糊与旋转条件下的特征匹配</strong></span>
+      </span>
+    </a>
    </div>
  </section>
  <section id="about">
@@ -977,7 +1061,7 @@ function localize(){
  quick:tr('选择序列','Select a sequence'),chart:tr('三维轨迹。拖动或用方向键旋转，按 Home 还原','3D trajectories. Drag or use arrow keys to rotate. Home resets the view'),
  dismiss:tr('关闭','Close'),seek:tr('选择时间','Select time'),speed:tr('播放速度','Playback speed')};
  for(const [id,t] of Object.entries(labels))label(by(id),t);
- zoomIcon();playIcon();sidebar();header();legend();timeline();table();schedule()
+ filmLinks();zoomIcon();playIcon();sidebar();header();legend();timeline();table();schedule()
 }
 function switchLanguage(isEn){
  if(en===isEn)return;en=isEn;
@@ -1310,9 +1394,58 @@ addEventListener('keydown',e=>{
  if(document.body.classList.contains('expanded'))by('enlarge').click();
  else if(focusTime){stop();focusTime=false;timeline();schedule()}
 });
+// The player loads only when a visitor chooses a video.
+function filmURL(id,inline=false){
+ const url=new URL('videos/index.html',location.href);
+ url.searchParams.set('lang',en?'en':'zh');
+ url.searchParams.set('rev','74e9f1effd');
+ if(id){url.searchParams.set('v',id);url.searchParams.set('play','1')}
+ if(inline)url.searchParams.set('embed','1');
+ return url.href
+}
+function filmLinks(){
+ by('videoLink').href=filmURL();
+ each('a.film',a=>{a.href=filmURL(a.dataset.clip)})
+}
+function showFilm(id){
+ const heading=()=>tr('补充视频','Supplementary videos');
+ dialog(heading());
+ modal.classList.add('movie');
+ const panel=document.createElement('iframe'),langButton=document.createElement('button');
+ const destination=location.protocol==='file:'?'*':location.origin;
+ panel.title=heading();
+ panel.allow='autoplay; fullscreen';
+ panel.allowFullscreen=true;
+ panel.src=filmURL(id,true);
+ function name(){
+  panel.title=by('modalTitle').textContent=heading();
+  langButton.textContent=tr('English','中文')
+ }
+ name();
+ langButton.type='button';langButton.id='filmLanguage';
+ langButton.onclick=()=>{
+  switchLanguage(!en);name();
+  panel.contentWindow.postMessage({type:'wmn-video-language',lang:en?'en':'zh'},destination)
+ };
+ by('dismiss').before(langButton);
+ const receive=e=>{
+  if(e.source!==panel.contentWindow||(location.protocol!=='file:'&&e.origin!==location.origin))return;
+  if(e.data?.type==='wmn-video-close')modal.close()
+ };
+ addEventListener('message',receive);
+ modal.addEventListener('close',()=>{
+  removeEventListener('message',receive);
+  langButton.remove();modal.classList.remove('movie')
+ },{once:true});
+ content.append(panel)
+}
+each('a.film',a=>a.addEventListener('click',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.button!==0||!modal.showModal)return;
+ e.preventDefault();showFilm(a.dataset.clip)
+}));
 function nav(){
  unTip();const bottom=scrollY+innerHeight>=document.documentElement.scrollHeight-4;
- const active=bottom?'about':by('results').getBoundingClientRect().top<innerHeight*.35?'results':'viewer';
+ const active=['about','videos','results'].find(id=>by(id).getBoundingClientRect().top<innerHeight*.35)||(bottom?'about':'viewer');
  each('nav a',a=>a.classList.toggle('active',a.hash==='#'+active))
 }
 addEventListener('scroll',nav,{passive:true});

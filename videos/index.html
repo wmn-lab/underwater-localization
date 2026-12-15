@@ -49,6 +49,15 @@ small{font-size:12px;font-weight:600;color:var(--muted)}
 #problem{padding-top:12px}
 @media(max-width:960px){.layout{grid-template-columns:1fr;gap:10px}.playlist{grid-template-columns:repeat(3,1fr)}.clip{grid-template-columns:1fr;align-content:start;gap:8px}.clip img{width:100%}main{max-width:830px}#chapterTitle{margin-top:12px}aside{border-top:1px solid var(--line);margin-top:7px;padding-top:18px}}
 @media(max-width:620px){.playlist{grid-template-columns:1fr}.clip{grid-template-columns:31% minmax(0,1fr)}header>div,nav{gap:10px;font-size:13px}header>div{min-height:56px}#language{padding:5px 8px}main{padding-top:17px}.about{padding-top:13px}h1{margin-bottom:13px}#chapters button{font-size:13px}.kicker{letter-spacing:.07em}#back{gap:4px}}
+html.embedded header,html.embedded #series{display:none}
+html.embedded main{padding-top:18px}
+html.embedded h1{font-size:clamp(22px,2.4vw,30px);margin:0 0 16px}
+html.embedded:lang(zh-CN) h1{font-size:clamp(20px,2vw,26px)}
+html.embedded video{max-height:65vh;max-height:65dvh;background:#0c263b;object-fit:contain}
+@media(max-width:620px){
+ html.embedded h1{font-size:20px;line-height:1.25;margin-bottom:12px}
+ html.embedded main{padding-top:14px}
+}
 </style>
 </head>
 <body>
@@ -66,45 +75,20 @@ small{font-size:12px;font-weight:600;color:var(--muted)}
 </section>
 <aside><h2 id="listTitle">All videos</h2><div class="playlist" id="list"></div></aside>
 </div>
-<noscript><a href="Video_S1_web.mp4">S1 · EASI</a> · <a href="Video_S2_web.mp4">S2 · AFRL</a> · <a href="Video_S3_web.mp4">S3 · FLSea</a></noscript>
+<noscript><a href="Video_S1_web.mp4">S1 · EASI</a> · <a href="Video_S2_web.mp4?rev=2">S2 · AFRL</a> · <a href="Video_S3_web.mp4?rev=3">S3 · FLSea</a></noscript>
 </main>
 <script>
-const clips=[
- {id:"S1",dataset:"EASI",duration:"0:42",source:"EASI · Yang et al., ICRA 2023",
- title:["Localization in a turbid tank","重度浑浊水槽中的单目定位"],
- short:["Heavy turbidity","重度浑浊水槽"],
- desc:["Compare the camera view, aligned 3D trajectories and position errors on heavy08 and heavy10. The replay shows final-map poses at 4× speed with Vicon as the reference.",
- "对比 heavy08 和 heavy10 的相机画面、三维轨迹及逐帧位置误差。视频以 4 倍速回放最终地图中的位姿，参考轨迹来自 Vicon。"],
- note:["Each strip shows one method. Gray indicates frames with no pose in the final map. Coverage and ATE refer to the entire sequence.",
- "每行色带对应一种方法。灰色表示最终地图中缺少位姿的帧，覆盖率和 ATE 按整条序列统计。"],
- chapters:[[0,"heavy08"],[18.48,"heavy10"]]},
- {id:"S2",dataset:"AFRL",duration:"1:24",source:"AFRL · Joshi et al., IROS 2019",
- title:["Open-water localization in low light and spotlight glare","暗光与聚光灯下的开放水域单目定位"],
- short:["Open water","开放水域"],
- desc:["Follow the Cem-2, Cem-4, Bus-2 and Bus-3 segments at 5× speed. The replay uses the runs reported in Table 8 and the COLMAP reference.",
- "以 5 倍速回放 Cem-2、Cem-4、Bus-2 和 Bus-3，参考轨迹来自 COLMAP。各方法与表 8 使用相同试次。"],
- note:["Bus-2 shows the first 49.90 seconds of the 242.74-second segment. Coverage and ATE use the full segment. Gray marks frames without a final-map pose.",
- "Bus-2 展示全段 242.74 秒中的前 49.90 秒。覆盖率和 ATE 按完整航段计算。灰色表示最终地图中缺少位姿的帧。"],
- chapters:[[0,"Cem-2"],[27.44,"Cem-4"],[48.6,"Bus-2"],[60.44,"Bus-3"]]},
- {id:"S3",dataset:"FLSea",duration:"0:58",source:"FLSea · Pier Path · Randall et al., Journal of Field Robotics, 2026",
- title:["Feature matching under turbidity, blur and rotation","浑浊、模糊与旋转条件下的特征匹配"],
- short:["Feature matching","特征匹配"],
- desc:["Six descriptors share the same keypoint locations for each image pair. Green lines show correct matches, red lines indicate incorrect matches, and hatching marks regions outside the field of view.",
- "六种描述子在每对图像上使用相同的关键点坐标。绿线表示正确匹配，红线表示错误匹配，斜线标出视野外区域。"],
- note:["The 338 pairs in this demonstration come from one Pier Path frame. The main FLSea benchmark uses a separate set of 1,026 pairs.",
- "本演示从 Pier Path 的一帧图像构造了 338 对图像。论文中的 FLSea 主实验使用另一个包含 1,026 对图像的测试集。"],
- chapters:[[0,"Turbidity","浑浊"],[9,"Gaussian blur","高斯模糊"],[18,"Rotation","旋转"],[34.88,"Mixed degradation + rotation","混合退化与旋转"],[51.76,"F1 summary","F1 汇总"]]}
-];
+const clips=[{"id":"S1","dataset":"EASI","duration":"0:42","source":"EASI · Yang et al., ICRA 2023","title":["Localization in a turbid tank","重度浑浊水槽中的单目定位"],"short":["Heavy turbidity","重度浑浊水槽"],"desc":["Compare the camera view, aligned 3D trajectories and position errors on heavy08 and heavy10. The replay shows final-map poses at 4× speed with Vicon as the reference.","对比 heavy08 和 heavy10 的相机画面、三维轨迹及逐帧位置误差。视频以 4 倍速回放最终地图中的位姿，参考轨迹来自 Vicon。"],"note":["Each strip shows one method. Gray indicates frames with no pose in the final map. Coverage and ATE refer to the entire sequence.","每行色带对应一种方法。灰色表示最终地图中缺少位姿的帧，覆盖率和 ATE 按整条序列统计。"],"chapters":[[0,"heavy08"],[18.48,"heavy10"]],"movie":"Video_S1_web.mp4","cover":"S1.jpg"},{"id":"S2","dataset":"AFRL","duration":"1:24","source":"AFRL · Joshi et al., IROS 2019","title":["Open-water localization in low light and spotlight glare","暗光与聚光灯下的开放水域单目定位"],"short":["Open water","开放水域"],"desc":["Follow the Cem-2, Cem-4, Bus-2 and Bus-3 segments at 5× speed. The replay uses the runs reported in Table 8 and the COLMAP reference.","以 5 倍速回放 Cem-2、Cem-4、Bus-2 和 Bus-3，参考轨迹来自 COLMAP。各方法与表 8 使用相同试次。"],"note":["Bus-2 shows the first 49.90 seconds of the 242.74-second segment. Coverage and ATE use the full segment. Gray marks frames without a final-map pose.","Bus-2 展示全段 242.74 秒中的前 49.90 秒。覆盖率和 ATE 按完整航段计算。灰色表示最终地图中缺少位姿的帧。"],"chapters":[[0,"Cem-2"],[27.44,"Cem-4"],[48.6,"Bus-2"],[60.44,"Bus-3"]],"movie":"Video_S2_web.mp4?rev=2","cover":"S2.jpg?rev=2"},{"id":"S3","dataset":"FLSea","duration":"0:58","source":"FLSea · Pier Path & Horse Canyon · Randall et al., Journal of Field Robotics, 2026","title":["Feature matching under turbidity, blur and rotation","浑浊、模糊与旋转条件下的特征匹配"],"short":["Feature matching","特征匹配"],"desc":["Six descriptors share the same keypoint locations for each image pair. Green lines show correct matches, red lines indicate incorrect matches, and hatching marks regions outside the field of view.","六种描述子在每对图像上使用相同的关键点坐标。绿线表示正确匹配，红线表示错误匹配，斜线标出视野外区域。"],"note":["These examples use three selected FLSea frames. Both rotation tests use the same frame and all 166 angles from 5° to 170°. The 338 example pairs are shown separately from the 1,026-pair benchmark.","三张 FLSea 原图共构成 338 个演示图对。两组旋转使用同一张底图，均从 5° 到 170° 逐度展示。论文主实验统计 1,026 个测试图对。"],"chapters":[[0,"Turbidity","浑浊"],[9,"Gaussian blur","高斯模糊"],[18,"Rotation","旋转"],[34.88,"Mixed degradation + rotation","混合退化与旋转"],[51.76,"F1 summary","F1 汇总"]],"movie":"Video_S3_web.mp4?rev=3","cover":"S3.jpg?rev=3"}];
 const el=id=>document.getElementById(id), video=el('player'), params=new URLSearchParams(location.search);
 let zh=params.has('lang')?params.get('lang')==='zh':navigator.language.startsWith('zh');
 let current=clips.find(c=>c.id===params.get('v'))||clips[0];
 const t=(en,cn)=>zh?cn:en;
-const asset=(clip,path)=>path+(clip.id==='S2'?'?rev=2':'');
+const asset=(clip,path)=>path.endsWith('.jpg')?clip.cover:clip.movie;
 const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')+(s%1?(s%1).toFixed(2).slice(1):'');
 function reflect(){
  const u=new URL(location.href);
  u.searchParams.set('v',current.id);u.searchParams.set('lang',zh?'zh':'en');
- history.replaceState(null,'',u);
+ if(location.protocol!=='file:')history.replaceState(null,'',u);
 }
 function mark(){
  const active=current.chapters.filter(c=>c[0]<=video.currentTime+0.001).length-1;
@@ -153,6 +137,19 @@ function loadClip(){
 video.addEventListener('timeupdate',mark);
 video.addEventListener('error',()=>el('problem').hidden=false);
 el('language').onclick=()=>{zh=!zh;render();reflect()};
+const embedded=window.parent!==window&&params.get('embed')==='1';
+if(embedded){
+ document.documentElement.classList.add('embedded');
+ addEventListener('message',e=>{
+  if(e.source!==parent||(location.protocol!=='file:'&&e.origin!==location.origin)||e.data?.type!=='wmn-video-language')return;
+  zh=e.data.lang==='zh';render();reflect()
+ });
+ addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!document.fullscreenElement&&!video.webkitDisplayingFullscreen){
+   parent.postMessage({type:'wmn-video-close'},location.protocol==='file:'?'*':location.origin)
+  }
+ });
+}
 loadClip();
 if(params.get('play')==='1')play();
 </script>
